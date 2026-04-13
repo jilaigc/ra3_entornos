@@ -2,7 +2,6 @@ package eedd.ra3.hogwarts.dao.impl;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import eedd.ra3.hogwarts.dao.ICasaDAO;
 import eedd.ra3.hogwarts.vo.Casa;
 
@@ -12,8 +11,6 @@ public class CasaDaoArray implements ICasaDAO {
 
     public CasaDaoArray() {
         listaCasas = new ArrayList<>();
-
-        // Simulamos los inserts de la base de datos
         listaCasas.add(new Casa(1, "Gryffindor"));
         listaCasas.add(new Casa(2, "Slytherin"));
         listaCasas.add(new Casa(3, "Ravenclaw"));
@@ -22,29 +19,23 @@ public class CasaDaoArray implements ICasaDAO {
 
     @Override
     public Casa obtenerCasaPorID(int identificador) {
-        Casa casa = null;
         for (Casa casaLista : listaCasas) {
             if (casaLista.getIdentificador() == identificador) {
-                casa = casaLista;
-                break;
+                return casaLista;
             }
         }
-        return casa;
+        return null;
     }
 
     @Override
     public Casa actualizarCasa(Casa casa) {
-        Casa casaActualizada = null;
-
         for (int i = 0; i < listaCasas.size(); i++) {
-            Casa casaLista = listaCasas.get(i);
-            if (casaLista.getIdentificador() == casa.getIdentificador()) {
+            if (listaCasas.get(i).getIdentificador() == casa.getIdentificador()) {
                 listaCasas.set(i, casa);
-                casaActualizada = casa;
-                break;
+                return casa;
             }
         }
-        return casaActualizada; // no encontrado
+        return null;
     }
 
     @Override
@@ -60,22 +51,16 @@ public class CasaDaoArray implements ICasaDAO {
 
     @Override
     public List<Casa> obtenerListaCasas() {
-        return new ArrayList<>(listaCasas); // devolvemos copia
+        return new ArrayList<>(listaCasas);
     }
 
     @Override
-    public List<Casa> obtenerCasaPorNombre(String nombre) {
-        List<Casa> listaCasasNombre= null;
-
+    public Casa obtenerCasaPorNombre(String nombre) {
         for (Casa casa : listaCasas) {
-            if (casa.getNombre().equals(nombre)) {
-                if (listaCasasNombre == null) {
-                    listaCasasNombre = new ArrayList<>();
-                }
-                listaCasasNombre.add(casa);
+            if (casa.getNombre().equalsIgnoreCase(nombre)) { 
+                return casa;
             }
         }
-
-        return listaCasasNombre;
+        return null; 
     }
 }

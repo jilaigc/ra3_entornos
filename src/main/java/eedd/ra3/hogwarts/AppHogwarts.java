@@ -90,7 +90,7 @@ public class AppHogwarts {
 
         Casa casaNueva = new Casa();
         casaNueva.setIdentificador(8);
-        casaNueva.setNombre("Aula magna");
+        casaNueva.setNombre("Aula EEDD");
 
         iCasaDAO.crearCasa(casaNueva);
 
@@ -137,7 +137,7 @@ public class AppHogwarts {
         System.out.println("CONSULTA CASA POR Nombre: " + nombre);
         System.out.println("#########################################\n");
 
-        List<Casa> listaCasas = iCasaDAO.obtenerCasaPorNombre(nombre);
+        Casa listaCasas = iCasaDAO.obtenerCasaPorNombre(nombre);
 
         for (Casa casa : listaCasas) {
             System.out.println(casa);

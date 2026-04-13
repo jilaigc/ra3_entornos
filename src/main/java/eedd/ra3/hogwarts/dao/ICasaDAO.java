@@ -10,5 +10,5 @@ public interface ICasaDAO {
 	public Casa crearCasa(Casa casa);
 	public void borrarCasa(Casa casa);
 	public List<Casa> obtenerListaCasas(); 
-	public List<Casa> obtenerCasaPorNombre(String nombre);
+	public Casa obtenerCasaPorNombre(String nombre);
 }
